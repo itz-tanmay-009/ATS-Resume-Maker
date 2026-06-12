@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Create an ATS-friendly resume with live preview, template selection, local save support, and PDF export."
+    >
+    <title>ATS Resume Maker | Builder</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <header class="hero hero--compact">
+        <div class="hero-content">
+            <div class="page-topbar">
+                <a class="brand-mark" href="/">ATS Resume Maker</a>
+                <div class="topbar-actions">
+                    <% if (typeof authUser !== "undefined" && authUser) { %>
+                        <span class="auth-chip">Signed in as <%= authUser.name || authUser.email %></span>
+                        <form class="inline-form" action="/logout" method="post">
+                            <button class="secondary-btn auth-button" type="submit">Logout</button>
+                        </form>
+                    <% } else { %>
+                        <a class="secondary-btn auth-button" href="/login">Log in</a>
+                        <a class="primary-btn auth-button" href="/register">Register</a>
+                    <% } %>
+                </div>
+            </div>
+
+            <p class="eyebrow">RESUME MAKER</p>
+            <h1>ATS-RESUME BUILDER</h1>
+            <p>
+                Fill in your resume details on the left and watch the finished layout update in real time on the
+                right. Save locally anytime, switch templates, and export a polished PDF when you are ready.
+            </p>
+            <div class="hero-buttons">
+                <a class="primary-btn" href="#builder-workspace">Create Resume</a>
+                <a class="secondary-btn" href="#resumePaper">Open Preview</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="stats-grid">
+            <article class="stat-card">
+                <h3>ATS Score</h3>
+                <p id="atsScoreCard">0%</p>
+                <span>Updates as your content becomes more complete</span>
+            </article>
+            <article class="stat-card">
+                <h3>Templates</h3>
+                <p>11</p>
+                <span>Switch styles without rewriting the resume</span>
+            </article>
+            <article class="stat-card">
+                <h3>Resume Grade</h3>
+                <p id="resumeGradeCard">D</p>
+                <span>Improves when important sections are filled</span>
+            </article>
+            <article class="stat-card">
+                <h3>Save Status</h3>
+                <p id="saveStateCard">Draft</p>
+                <span id="saveStateHint">Stored in your browser after you save</span>
+            </article>
+        </section>
+
+        <section class="section-card" id="template-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Templates</p>
+                    <h2>CHOOSE A RESUME STYLE</h2>
+                </div>
+                <p class="section-copy">
+                    Every template keeps the content order recruiter-friendly while giving your resume a different
+                    visual tone.
+                </p>
+            </div>
+
+            <div class="template-grid">
+                <article class="template-card is-active" data-template-card="classic-template">
+                    <p class="template-badge">Classic ATS</p>
+                    <h3>Balanced layout</h3>
+                    <p>A clean, recruiter-friendly layout for internships, fresher roles, and general applications.</p>
+                    <button type="button" class="template-select" data-template="classic-template" data-template-label="Classic ATS">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="modern-template">
+                    <p class="template-badge">Modern ATS</p>
+                    <h3>Contemporary profile</h3>
+                    <p>Adds a contemporary sidebar while keeping the structure readable for applicant tracking systems.</p>
+                    <button type="button" class="template-select" data-template="modern-template" data-template-label="Modern ATS">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="professional-template">
+                    <p class="template-badge">Professional</p>
+                    <h3>Corporate roles</h3>
+                    <p>A polished business style suited for operations, consulting, and client-facing positions.</p>
+                    <button type="button" class="template-select" data-template="professional-template" data-template-label="Professional">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="executive-template">
+                    <p class="template-badge">Executive</p>
+                    <h3>Leadership focus</h3>
+                    <p>Emphasizes seniority and executive presence with a strong top section and refined spacing.</p>
+                    <button type="button" class="template-select" data-template="executive-template" data-template-label="Executive">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="minimal-template">
+                    <p class="template-badge">Minimal</p>
+                    <h3>Simple and direct</h3>
+                    <p>A distraction-free layout for roles where clarity matters more than visual ornament.</p>
+                    <button type="button" class="template-select" data-template="minimal-template" data-template-label="Minimal">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="creative-template">
+                    <p class="template-badge">Creative</p>
+                    <h3>Portfolio driven</h3>
+                    <p>Adds a softer creative tone without sacrificing the section ordering ATS tools expect.</p>
+                    <button type="button" class="template-select" data-template="creative-template" data-template-label="Creative">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="developer-template">
+                    <p class="template-badge">Developer</p>
+                    <h3>Technical roles</h3>
+                    <p>Highlights skills, projects, and portfolio links for software and engineering applications.</p>
+                    <button type="button" class="template-select" data-template="developer-template" data-template-label="Developer">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="student-template">
+                    <p class="template-badge">Student</p>
+                    <h3>Campus applications</h3>
+                    <p>A friendly layout for internships, part-time roles, and early-career applications.</p>
+                    <button type="button" class="template-select" data-template="student-template" data-template-label="Student">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="international-template">
+                    <p class="template-badge">International CV</p>
+                    <h3>Global opportunities</h3>
+                    <p>Designed for broader CV-style applications while keeping the information hierarchy structured.</p>
+                    <button type="button" class="template-select" data-template="international-template" data-template-label="International CV">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="clean-ats-template">
+                    <p class="template-badge">Clean ATS</p>
+                    <h3>One-page focus</h3>
+                    <p>Inspired by a crisp single-page resume with a compact header, clean spacing, and a direct section flow.</p>
+                    <button type="button" class="template-select" data-template="clean-ats-template" data-template-label="Clean ATS">
+                        Use this template
+                    </button>
+                </article>
+
+                <article class="template-card" data-template-card="academic-profile-template">
+                    <p class="template-badge">Academic Profile</p>
+                    <h3>Structured profile</h3>
+                    <p>Inspired by a formal profile-led resume with a stronger banner, academic emphasis, and document-style balance.</p>
+                    <button type="button" class="template-select" data-template="academic-profile-template" data-template-label="Academic Profile">
+                        Use this template
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <section class="builder-layout" id="builder-workspace">
+            <form class="builder-card" id="resumeForm" autocomplete="off">
+                <div class="section-heading section-heading--stacked">
+                    <div>
+                        <p class="eyebrow">Builder</p>
+                        <h2>RESUME BUILDER</h2>
+                    </div>
+                    <p class="section-copy">
+                        Add clear, ATS-friendly content. The preview updates live, so you can spot weak sections
+                        before downloading.
+                    </p>
+                </div>
+
+                <div class="form-grid">
+                    <label class="form-field">
+                        <span>Full name</span>
+                        <input id="name" type="text" placeholder="Enter your name">
+                    </label>
+
+                    <label class="form-field">
+                        <span>Professional title</span>
+                        <input id="title" type="text" placeholder="Enter your title">
+                    </label>
+
+                    <label class="form-field">
+                        <span>Email address</span>
+                        <input id="email" type="email" placeholder="Enter your email">
+                    </label>
+
+                    <label class="form-field">
+                        <span>Phone number</span>
+                        <input id="phone" type="text" placeholder="Enter your phone">
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Location</span>
+                        <input id="location" type="text" placeholder="Enter your location">
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Professional summary</span>
+                        <textarea
+                            id="summary"
+                            placeholder="Add a short professional summary."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Skills</span>
+                        <textarea
+                            id="skills"
+                            placeholder="List your key skills."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Education</span>
+                        <textarea
+                            id="education"
+                            placeholder="Add your education details."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Experience</span>
+                        <textarea
+                            id="experience"
+                            placeholder="Add your work or internship experience."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Projects</span>
+                        <textarea
+                            id="projects"
+                            placeholder="List notable projects."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Certifications</span>
+                        <textarea
+                            id="certifications"
+                            placeholder="Add certifications or training."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field form-field--full">
+                        <span>Achievements</span>
+                        <textarea
+                            id="achievements"
+                            placeholder="Add awards or measurable achievements."
+                        ></textarea>
+                    </label>
+
+                    <label class="form-field">
+                        <span>LinkedIn URL</span>
+                        <input id="linkedin" type="text" placeholder="Enter LinkedIn profile URL">
+                    </label>
+
+                    <label class="form-field">
+                        <span>GitHub URL</span>
+                        <input id="github" type="text" placeholder="Enter GitHub profile URL">
+                    </label>
+                </div>
+
+                <div class="action-row">
+                    <button id="calculateAtsButton" type="button">Calculate ATS Score</button>
+                    <button id="downloadPdfButton" type="button" class="ghost-button">Download PDF</button>
+                    <button id="downloadDocxButton" type="button" class="ghost-button">Download DOCX</button>
+                    <button id="exportBackupButton" type="button" class="ghost-button">Export Backup</button>
+                    <button id="importResumeButton" type="button" class="ghost-button">Import Resume</button>
+                    <button id="saveResumeButton" type="button" class="ghost-button">Save Resume</button>
+                </div>
+
+                <input
+                    id="resumeImportInput"
+                    type="file"
+                    accept=".json,.pdf,.docx,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    hidden
+                >
+
+                <p class="helper-text" id="builderStatus">
+                    Your resume is in draft mode. Save it locally when you want to keep the latest version.
+                </p>
+            </form>
+
+            <aside class="preview-card">
+                <div class="preview-toolbar">
+                    <div>
+                        <p class="eyebrow">Live preview</p>
+                        <h2>CURRENT RESUME</h2>
+                    </div>
+                    <span class="status-pill" id="selectedTemplateLabel">Classic ATS</span>
+                </div>
+
+                <div class="preview-scroll">
+                    <article class="resume-paper classic-template" id="resumePaper" data-template="classic-template">
+                        <div class="resume-header">
+                            <h1 id="previewName">Profile</h1>
+                            <h4 id="previewTitle">Role</h4>
+
+                            <div class="contact-row">
+                                <a class="resume-link" id="previewEmail" href="mailto:email@example.com">Email</a>
+                                <a class="resume-link" id="previewPhone" href="tel:">Phone</a>
+                                <span id="previewLocation">Location</span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="resume-layout">
+                            <section class="resume-sidebar">
+                                <div class="resume-block">
+                                    <h3>Skills</h3>
+                                    <p class="resume-copy" id="previewSkills">Skills</p>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>LinkedIn</h3>
+                                    <a class="resume-link" id="previewLinkedin" href="https://linkedin.com" target="_blank" rel="noreferrer">
+                                        LinkedIn
+                                    </a>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>GitHub</h3>
+                                    <a class="resume-link" id="previewGithub" href="https://github.com" target="_blank" rel="noreferrer">
+                                        GitHub
+                                    </a>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>Certifications</h3>
+                                    <p class="resume-copy" id="previewCertifications">Certifications</p>
+                                </div>
+                            </section>
+
+                            <section class="resume-main">
+                                <div class="resume-block">
+                                    <h3>Professional Summary</h3>
+                                    <p class="resume-copy" id="previewSummary">Summary</p>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>Education</h3>
+                                    <p class="resume-copy" id="previewEducation">Education</p>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>Experience</h3>
+                                    <p class="resume-copy" id="previewExperience">Experience</p>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>Projects</h3>
+                                    <p class="resume-copy" id="previewProjects">Projects</p>
+                                </div>
+
+                                <div class="resume-block">
+                                    <h3>Achievements</h3>
+                                    <p class="resume-copy" id="previewAchievements">Achievements</p>
+                                </div>
+                            </section>
+                        </div>
+                    </article>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section-card section-card--analysis">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Review</p>
+                    <h2>ATS ANALYSIS</h2>
+                </div>
+                <p class="section-copy">
+                    These checks now compare your resume against a target job description and show what to improve next.
+                </p>
+            </div>
+
+            <div class="analysis-layout">
+                <div class="analysis-panel">
+                    <label class="form-field form-field--full analysis-field">
+                        <span>Job description</span>
+                        <textarea
+                            id="jobDescription"
+                            placeholder="Paste the target job description here to compare keyword overlap, required tools, and role fit."
+                        ></textarea>
+                    </label>
+
+                    <div class="analysis-match">
+                        <article class="analysis-metric analysis-metric--large">
+                            <span>JD Match</span>
+                            <strong id="jdMatchCard">0%</strong>
+                            <p id="jdMatchHint">Paste a job description to see the match score.</p>
+                        </article>
+
+                        <article class="analysis-metric">
+                            <span>Matched keywords</span>
+                            <div class="keyword-pills" id="matchedKeywordPills"></div>
+                        </article>
+
+                        <article class="analysis-metric">
+                            <span>Missing keywords</span>
+                            <div class="keyword-pills" id="missingKeywordPills"></div>
+                        </article>
+                    </div>
+
+                    <div class="analysis-suggestions" id="analysisSuggestions"></div>
+                </div>
+
+                <div class="analysis-panel analysis-panel--checks">
+                    <h3 class="analysis-panel-title">ATS checklist</h3>
+                    <div class="analysis-grid" id="analysisGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card section-card--analytics">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Analytics</p>
+                    <h2>Resume dashboard</h2>
+                </div>
+                <p class="section-copy">
+                    Track completion, profile strength, and section quality from one place while you edit.
+                </p>
+            </div>
+
+            <div class="analytics-grid">
+                <article class="analytics-card analytics-card--meter">
+                    <span>Completion</span>
+                    <strong id="completionPercent">0%</strong>
+                    <div class="meter-track"><div id="completionBar" class="meter-fill"></div></div>
+                    <p id="completionHint">Fill the core sections to reach a stronger profile.</p>
+                </article>
+
+                <article class="analytics-card">
+                    <span>Profile strength</span>
+                    <strong id="profileStrengthLabel">Building</strong>
+                    <p id="profileStrengthHint">Based on contact details, section depth, and consistency.</p>
+                </article>
+
+                <article class="analytics-card">
+                    <span>Keyword coverage</span>
+                    <strong id="keywordCoveragePercent">0%</strong>
+                    <p id="keywordCoverageHint">Driven by the job description overlap.</p>
+                </article>
+
+                <article class="analytics-card">
+                    <span>ATS readiness</span>
+                    <strong id="atsReadinessPercent">0%</strong>
+                    <p id="atsReadinessHint">A summary of content completeness and job fit.</p>
+                </article>
+            </div>
+
+            <div class="section-score-grid" id="sectionScoreGrid"></div>
+        </section>
+
+        <section class="section-card section-card--manager">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Manager</p>
+                    <h2>Resume library</h2>
+                </div>
+                <p class="section-copy">
+                    Load, duplicate, edit, or delete saved resumes and share a public preview link when you are ready.
+                </p>
+            </div>
+
+            <div class="manager-layout">
+                <div class="manager-panel">
+                    <div class="manager-toolbar">
+                        <button id="createNewResumeButton" type="button">New Resume</button>
+                        <button id="refreshResumeListButton" type="button" class="ghost-button">Refresh List</button>
+                    </div>
+                    <div class="resume-list" id="resumeList"></div>
+                </div>
+
+                <div class="manager-panel">
+                    <h3>Share link</h3>
+                    <p class="helper-text">
+                        Copy the public preview URL for the current saved resume.
+                    </p>
+                    <div class="share-row">
+                        <input id="shareLinkInput" type="text" readonly placeholder="Save a resume to create a link">
+                        <button id="copyShareLinkButton" type="button" class="ghost-button">Copy Link</button>
+                    </div>
+                    <div class="manager-stats">
+                        <article>
+                            <span>Active resume</span>
+                            <strong id="activeResumeLabel">Draft</strong>
+                        </article>
+                        <article>
+                            <span>Saved records</span>
+                            <strong id="resumeCountLabel">0</strong>
+                        </article>
+                    </div>
+                    <p class="helper-text" id="shareHint">
+                        Save a resume to generate a public preview link.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card section-card--tools">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Career Tools</p>
+                    <h2>Generate supporting content</h2>
+                </div>
+                <p class="section-copy">
+                    Build a cover letter draft, interview prep notes, or a simple portfolio snapshot from the same resume data.
+                </p>
+            </div>
+
+            <div class="tools-grid">
+                <article class="tool-card">
+                    <div class="tool-card-header">
+                        <h3>Cover letter</h3>
+                        <div class="action-row action-row--compact">
+                            <button id="generateCoverLetterButton" type="button">Generate</button>
+                            <button id="downloadCoverLetterButton" type="button" class="ghost-button">Download TXT</button>
+                        </div>
+                    </div>
+                    <textarea id="coverLetterOutput" placeholder="Your generated cover letter will appear here."></textarea>
+                </article>
+
+                <article class="tool-card">
+                    <div class="tool-card-header">
+                        <h3>Interview prep</h3>
+                        <div class="action-row action-row--compact">
+                            <button id="generateInterviewButton" type="button">Generate</button>
+                        </div>
+                    </div>
+                    <ul class="question-list" id="interviewQuestions"></ul>
+                </article>
+
+                <article class="tool-card">
+                    <div class="tool-card-header">
+                        <h3>Portfolio snapshot</h3>
+                        <div class="action-row action-row--compact">
+                            <button id="generatePortfolioButton" type="button">Generate</button>
+                            <button id="downloadPortfolioButton" type="button" class="ghost-button">Download HTML</button>
+                        </div>
+                    </div>
+                    <textarea id="portfolioOutput" placeholder="Portfolio markup will appear here."></textarea>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        ATS Resume Maker &copy; 2026 | Built for polished, ATS-friendly resumes.
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fflate/0.8.2/fflate.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

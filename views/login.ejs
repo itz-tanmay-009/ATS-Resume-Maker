@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Log in to ATS Resume Maker to save drafts, reopen resumes, and manage your workspace."
+    >
+    <title><%= pageTitle || "Log In" %> | ATS Resume Maker</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-panel__content">
+                <div class="page-topbar">
+                    <a class="brand-mark" href="/">ATS Resume Maker</a>
+                    <div class="topbar-actions">
+                        <a class="secondary-btn auth-button" href="/">Home</a>
+                        <a class="primary-btn auth-button" href="/register">Register</a>
+                    </div>
+                </div>
+
+                <p class="eyebrow">Account</p>
+                <h1>Log in</h1>
+                <p class="auth-lead">
+                    Sign in to reopen saved resumes, switch templates, and keep your draft history in one place.
+                </p>
+
+                <% if (error) { %>
+                    <div class="auth-alert" role="alert"><%= error %></div>
+                <% } %>
+
+                <form class="auth-form" action="/login" method="post" autocomplete="on">
+                    <label class="auth-field">
+                        <span>Email address</span>
+                        <input
+                            type="email"
+                            name="email"
+                            value="<%= email || '' %>"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </label>
+
+                    <label class="auth-field">
+                        <span>Password</span>
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </label>
+
+                    <button class="primary-btn auth-submit" type="submit">Log in</button>
+                </form>
+
+                <div class="auth-links">
+                    <span>New here?</span>
+                    <a href="/register">Create an account</a>
+                </div>
+            </div>
+
+            <aside class="auth-panel__aside">
+                <p class="auth-aside-label">What you can do</p>
+                <ul class="auth-list">
+                    <li>Save resume drafts to the database</li>
+                    <li>Return to previous versions at any time</li>
+                    <li>Switch between all 11 templates</li>
+                    <li>Export clean PDF and DOCX files</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>

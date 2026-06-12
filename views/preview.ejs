@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Standalone ATS resume preview page rendered from the current project data."
+    >
+    <title><%= pageTitle || "Resume Preview" %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <% const data = resume || {}; %>
+    <% const template = data.template || "classic-template"; %>
+    <% const templateLabels = {
+        "classic-template": "Classic ATS",
+        "clean-ats-template": "Clean ATS",
+        "academic-profile-template": "Academic Profile",
+        "creative-template": "Creative",
+        "developer-template": "Developer",
+        "executive-template": "Executive",
+        "international-template": "International CV",
+        "minimal-template": "Minimal",
+        "modern-template": "Modern ATS",
+        "professional-template": "Professional",
+        "student-template": "Student"
+    }; %>
+    <% const templateLabel = templateLabels[template] || "Classic ATS"; %>
+    <% const hasValue = (value) => typeof value === "string" && value.trim().length > 0; %>
+    <% const display = (value, fallback) => hasValue(value) ? value.trim() : fallback; %>
+    <% const normalizeUrl = (value) => /^https?:\/\//i.test(value) ? value : `https://${value}`; %>
+    <% const phoneHref = (value) => `tel:${value.replace(/[^\d+]/g, "")}`; %>
+
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <header class="hero hero--compact">
+        <div class="hero-content">
+            <p class="eyebrow">PREVIEW</p>
+            <h1>Standalone Resume Preview</h1>
+            <p>
+                This page renders the current resume layout without the builder controls, which makes it easy to
+                review a saved record, a preview payload, or a shared resume entry.
+            </p>
+            <div class="hero-buttons">
+                <a class="primary-btn" href="/builder">Back to Builder</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="section-card preview-standalone">
+            <div class="preview-toolbar">
+                <div>
+                    <p class="eyebrow">Preview</p>
+                    <h2>RESUME PAPER</h2>
+                </div>
+                <span class="status-pill"><%= templateLabel %></span>
+            </div>
+
+            <div class="preview-scroll preview-scroll--standalone">
+                <article class="resume-paper <%= template %>" id="resumePaper" data-template="<%= template %>">
+                    <div class="resume-header">
+                        <h1><%= display(data.name, "Profile") %></h1>
+                        <h4><%= display(data.title, "Role") %></h4>
+
+                        <div class="contact-row">
+                            <% if (hasValue(data.email)) { %>
+                                <a class="resume-link" href="mailto:<%= data.email.trim() %>"><%= data.email.trim() %></a>
+                            <% } else { %>
+                                <span class="resume-link is-placeholder">Email</span>
+                            <% } %>
+
+                            <% if (hasValue(data.phone)) { %>
+                                <a class="resume-link" href="<%= phoneHref(data.phone.trim()) %>"><%= data.phone.trim() %></a>
+                            <% } else { %>
+                                <span class="resume-link is-placeholder">Phone</span>
+                            <% } %>
+
+                            <span class="<%= hasValue(data.location) ? "" : "is-placeholder" %>">
+                                <%= display(data.location, "Location") %>
+                            </span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="resume-layout">
+                        <section class="resume-sidebar">
+                            <div class="resume-block">
+                                <h3>Skills</h3>
+                                <p class="resume-copy <%= hasValue(data.skills) ? "" : "is-placeholder" %>">
+                                    <%= display(data.skills, "Skills") %>
+                                </p>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>LinkedIn</h3>
+                                <% if (hasValue(data.linkedin)) { %>
+                                    <a class="resume-link" href="<%= normalizeUrl(data.linkedin.trim()) %>" target="_blank" rel="noreferrer">
+                                        <%= data.linkedin.trim() %>
+                                    </a>
+                                <% } else { %>
+                                    <span class="resume-link is-placeholder">LinkedIn</span>
+                                <% } %>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>GitHub</h3>
+                                <% if (hasValue(data.github)) { %>
+                                    <a class="resume-link" href="<%= normalizeUrl(data.github.trim()) %>" target="_blank" rel="noreferrer">
+                                        <%= data.github.trim() %>
+                                    </a>
+                                <% } else { %>
+                                    <span class="resume-link is-placeholder">GitHub</span>
+                                <% } %>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>Certifications</h3>
+                                <p class="resume-copy <%= hasValue(data.certifications) ? "" : "is-placeholder" %>">
+                                    <%= display(data.certifications, "Certifications") %>
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="resume-main">
+                            <div class="resume-block">
+                                <h3>Professional Summary</h3>
+                                <p class="resume-copy <%= hasValue(data.summary) ? "" : "is-placeholder" %>">
+                                    <%= display(data.summary, "Summary") %>
+                                </p>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>Education</h3>
+                                <p class="resume-copy <%= hasValue(data.education) ? "" : "is-placeholder" %>">
+                                    <%= display(data.education, "Education") %>
+                                </p>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>Experience</h3>
+                                <p class="resume-copy <%= hasValue(data.experience) ? "" : "is-placeholder" %>">
+                                    <%= display(data.experience, "Experience") %>
+                                </p>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>Projects</h3>
+                                <p class="resume-copy <%= hasValue(data.projects) ? "" : "is-placeholder" %>">
+                                    <%= display(data.projects, "Projects") %>
+                                </p>
+                            </div>
+
+                            <div class="resume-block">
+                                <h3>Achievements</h3>
+                                <p class="resume-copy <%= hasValue(data.achievements) ? "" : "is-placeholder" %>">
+                                    <%= display(data.achievements, "Achievements") %>
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        ATS Resume Maker &copy; 2026 | Standalone preview page.
+    </footer>
+</body>
+</html>

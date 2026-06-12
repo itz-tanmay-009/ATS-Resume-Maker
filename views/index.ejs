@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="ATS Resume Maker helps you build clean, recruiter-friendly resumes with live preview and exports."
+    >
+    <title>ATS Resume Maker Pro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <header class="hero">
+        <div class="hero-content hero-content--landing">
+            <div class="page-topbar">
+                <a class="brand-mark" href="/">ATS Resume Maker</a>
+                <div class="topbar-actions">
+                    <% if (typeof authUser !== "undefined" && authUser) { %>
+                        <span class="auth-chip">Signed in as <%= authUser.name || authUser.email %></span>
+                        <a class="secondary-btn auth-button" href="/builder">Open builder</a>
+                        <form class="inline-form" action="/logout" method="post">
+                            <button class="secondary-btn auth-button" type="submit">Logout</button>
+                        </form>
+                    <% } else { %>
+                        <a class="secondary-btn auth-button" href="/login">Log in</a>
+                        <a class="primary-btn auth-button" href="/register">Register</a>
+                    <% } %>
+                </div>
+            </div>
+
+            <p class="eyebrow">Resume Maker</p>
+            <h1>ATS-friendly resumes with a live builder and clean exports</h1>
+            <p>
+                Create polished resume layouts, switch through 11 templates, and export a version that is ready
+                for recruiters and ATS systems.
+            </p>
+            <div class="hero-buttons">
+                <a class="primary-btn" href="/builder">Create resume</a>
+                <a class="secondary-btn" href="/register">Create account</a>
+            </div>
+        </div>
+    </header>
+</body>
+</html>
